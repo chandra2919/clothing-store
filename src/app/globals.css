@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom Properties ──────────────────────────────────────────── */
+:root {
+  --brand-black:   #0A0A0A;
+  --brand-surface: #111111;
+  --brand-white:   #F2EDE6;
+  --brand-gold:    #C4A35A;
+  --brand-beige:   #DDD0BE;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-inter:     "Inter", system-ui, sans-serif;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+body {
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  cursor: none; /* replaced by CustomCursor */
+}
+
+/* ─── Selection ──────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--brand-gold);
+  color: var(--brand-black);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 4px; }
+::-webkit-scrollbar-track    { background: var(--brand-black); }
+::-webkit-scrollbar-thumb    { background: #2A2A2A; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-gold); }
+
+/* ─── Grain Texture Overlay ──────────────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+}
+
+/* ─── Page Entrance Animation (CSS-only, no JS dependency) ──────── */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-main {
+  animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── Scroll Progress Bar ────────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-gold), #D9BA7A);
+  z-index: 9999;
+  transform-origin: left;
+}
+
+/* ─── Typography Utilities ───────────────────────────────────────── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #C4A35A 0%, #E8CB80 50%, #C4A35A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-balance { text-wrap: balance; }
+
+/* ─── Image Placeholder Gradient Patterns ────────────────────────── */
+.img-placeholder-1 { background: linear-gradient(145deg, #1A1614 0%, #0D0C0B 100%); }
+.img-placeholder-2 { background: linear-gradient(145deg, #141218 0%, #0B0A0E 100%); }
+.img-placeholder-3 { background: linear-gradient(145deg, #141A16 0%, #0B100D 100%); }
+.img-placeholder-4 { background: linear-gradient(145deg, #1A1616 0%, #120D0D 100%); }
+
+/* ─── Glass morphism ─────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Hover Underline ────────────────────────────────────────────── */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* ─── Gold Border Glow ───────────────────────────────────────────── */
+.gold-glow {
+  box-shadow: 0 0 30px rgba(196, 163, 90, 0.08);
+}
+
+/* ─── Button Base ────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.5rem;
+  background-color: var(--brand-white);
+  color: var(--brand-black);
+  font-family: var(--font-inter);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand-gold);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.5rem;
+  border: 1px solid rgba(242, 237, 230, 0.25);
+  color: var(--brand-white);
+  font-family: var(--font-inter);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-outline:hover {
+  background: rgba(242, 237, 230, 0.06);
+  border-color: rgba(242, 237, 230, 0.5);
+}
+
+/* ─── Section Label ──────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-inter);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+}
+
+/* ─── Horizontal Scroll Container ───────────────────────────────── */
+.scroll-container {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 1rem;
+}
+.scroll-container::-webkit-scrollbar { display: none; }
+.scroll-container > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* ─── Magnetic Button Effect ─────────────────────────────────────── */
+.magnetic { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ─── Custom Cursor ──────────────────────────────────────────────── */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: difference;
+}
+
+/* ─── Skeleton Shimmer ───────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #1A1A1A 25%, #222 50%, #1A1A1A 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* ─── Marquee ────────────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+.marquee-track.paused { animation-play-state: paused; }

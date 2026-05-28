@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__358d46a7-4e98-43df-9c89-826b87341c20__get_screenshot",
+      "mcp__358d46a7-4e98-43df-9c89-826b87341c20__get_design_context",
+      "Bash(curl -s -o \"C:\\\\Users\\\\PC\\\\Downloads\\\\cloth\\\\figma_modimal.png\" \"https://www.figma.com/api/mcp/asset/ee0c61ae-e6bc-44aa-9eb4-fb83fef85e25\")",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(Start-Sleep -Seconds 5)",
+      "Bash(Get-Content \"C:\\\\Users\\\\PC\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-PC-Downloads-cloth\\\\3874b7b3-6fec-4262-aa19-a892d8808238\\\\tasks\\\\b7a2u0nyx.output\" -ErrorAction SilentlyContinue)",
+      "Bash(Select-Object -Last 15)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":3000\")",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\PC\\\\Downloads\\\\cloth\" -Recurse -File | Where-Object { $_.FullName -notmatch 'node_modules|\\\\.next|\\\\.git' } | ForEach-Object { $_.FullName.Replace\\(\"C:\\\\Users\\\\PC\\\\Downloads\\\\cloth\\\\\", \"\"\\) } | Sort-Object)",
+      "Bash(taskkill /PID 25700 /F)",
+      "PowerShell(Stop-Process -Id 25700 -Force -ErrorAction SilentlyContinue)",
+      "Bash(npx kill-port *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git init *)"
+    ]
+  }
+}
