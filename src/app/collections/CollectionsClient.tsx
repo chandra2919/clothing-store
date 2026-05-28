@@ -93,8 +93,8 @@ export default function CollectionsClient() {
           <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-stone-700/[0.08] rounded-full blur-[120px]" />
         </div>
 
-        {/* 3D Floating Product PNGs */}
-        <motion.div style={{ y: floatsY }} className="absolute inset-0 z-[3] pointer-events-none">
+        {/* 3D Floating Product PNGs — hidden on mobile to avoid text overlap */}
+        <motion.div style={{ y: floatsY }} className="hidden md:block absolute inset-0 z-[3] pointer-events-none">
           {HERO_FLOATS.map((item, i) => (
             <motion.div
               key={i}
@@ -336,7 +336,7 @@ export default function CollectionsClient() {
                             <h3 className="font-serif text-2xl md:text-3xl font-semibold text-brand-white leading-tight mb-3">
                               {col.name}
                             </h3>
-                            <p className="text-sm font-sans text-brand-white/60 leading-relaxed mb-4 line-clamp-2 translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400">
+                            <p className="text-sm font-sans text-brand-white/60 leading-relaxed mb-4 line-clamp-2 translate-y-0 opacity-100 md:translate-y-2 md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-400">
                               {col.description}
                             </p>
                             <span className="inline-flex items-center gap-2 text-[11px] font-sans tracking-[0.2em] uppercase text-brand-gold border-b border-brand-gold/40 pb-0.5">

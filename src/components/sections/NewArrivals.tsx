@@ -104,7 +104,7 @@ export default function NewArrivals({ limit, showHeader = true }: NewArrivalsPro
             {/* Inline Stats Strip */}
             <motion.div
               variants={fadeInUp}
-              className="grid grid-cols-4 gap-px border border-brand-border bg-brand-border mb-14"
+              className="grid grid-cols-2 md:grid-cols-4 gap-px border border-brand-border bg-brand-border mb-14"
             >
               {STATS.map(({ value, label }) => (
                 <div key={label} className="bg-brand-surface px-4 py-4 text-center">

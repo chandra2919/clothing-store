@@ -252,9 +252,9 @@ export default function CollectionDetailClient({ collection, products }: Props) 
                 >
                   <Link
                     href={`/shop/${product.slug}`}
-                    className="group flex items-center gap-6 p-5 border border-brand-border hover:border-brand-gold/30 transition-all duration-500 bg-brand-surface hover:bg-brand-card"
+                    className="group flex items-center gap-3 sm:gap-6 p-3 sm:p-5 border border-brand-border hover:border-brand-gold/30 transition-all duration-500 bg-brand-surface hover:bg-brand-card"
                   >
-                    <div className="relative w-20 h-24 shrink-0 overflow-hidden">
+                    <div className="relative w-16 h-20 sm:w-20 sm:h-24 shrink-0 overflow-hidden">
                       {product.image ? (
                         <Image
                           src={product.image}
@@ -269,16 +269,16 @@ export default function CollectionDetailClient({ collection, products }: Props) 
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[10px] font-sans tracking-[0.2em] uppercase text-brand-gold mb-1">{product.category}</p>
-                      <p className="font-serif text-lg text-brand-white font-semibold leading-snug mb-1 truncate">{product.name}</p>
-                      <p className="font-sans text-[13px] text-brand-muted leading-relaxed line-clamp-2">{product.description}</p>
+                      <p className="font-serif text-base sm:text-lg text-brand-white font-semibold leading-snug mb-1 truncate">{product.name}</p>
+                      <p className="hidden sm:block font-sans text-[13px] text-brand-muted leading-relaxed line-clamp-2">{product.description}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <p className="font-serif text-xl text-brand-gold font-semibold">${product.price}</p>
+                      <p className="font-serif text-base sm:text-xl text-brand-gold font-semibold">${product.price}</p>
                       {product.badge && (
-                        <span className="text-[9px] font-sans tracking-widest uppercase text-brand-gold/60 mt-1 block">{product.badge}</span>
+                        <span className="hidden sm:block text-[9px] font-sans tracking-widest uppercase text-brand-gold/60 mt-1">{product.badge}</span>
                       )}
                     </div>
-                    <ArrowRight className="w-4 h-4 text-brand-muted group-hover:text-brand-gold group-hover:translate-x-1 transition-all duration-300 shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-muted group-hover:text-brand-gold group-hover:translate-x-1 transition-all duration-300 shrink-0" />
                   </Link>
                 </motion.div>
               )
@@ -327,8 +327,8 @@ export default function CollectionDetailClient({ collection, products }: Props) 
                     ) : (
                       <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient}`} />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-black/60 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute bottom-4 left-4 right-4 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-500">
                       <p className="font-serif text-sm text-brand-white font-semibold truncate">{p.name}</p>
                       <p className="text-brand-gold text-xs">${p.price}</p>
                     </div>

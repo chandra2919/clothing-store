@@ -160,7 +160,7 @@ export default function BrandStory() {
               </Link>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="grid grid-cols-4 gap-px border border-brand-border bg-brand-border mt-14">
+            <motion.div variants={fadeInUp} className="grid grid-cols-2 md:grid-cols-4 gap-px border border-brand-border bg-brand-border mt-14">
               {STATS.map(({ value, label }) => (
                 <div key={label} className="bg-brand-black px-4 py-5 text-center">
                   <p className="font-serif text-xl md:text-2xl text-brand-white font-semibold">{value}</p>

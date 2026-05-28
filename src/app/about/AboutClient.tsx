@@ -359,8 +359,8 @@ export default function AboutClient() {
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-black/80 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-0 sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-500 ease-out">
                     <p className="font-serif text-sm text-brand-white/90 italic leading-relaxed">
                       &ldquo;{member.quote}&rdquo;
                     </p>
@@ -395,7 +395,7 @@ export default function AboutClient() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-brand-black/30 to-transparent" />
               </div>
-              <div className="absolute -top-6 -right-6 w-48 h-48 border border-brand-gold/10" />
+              <div className="hidden md:block absolute -top-6 -right-6 w-48 h-48 border border-brand-gold/10" />
             </motion.div>
 
             <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={VIEWPORT_ONCE}>

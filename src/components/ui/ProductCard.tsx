@@ -88,21 +88,36 @@ export default function ProductCard({ product, index = 0, showRating = false }: 
           </div>
         )}
 
-        {/* Wishlist */}
+        {/* Wishlist — always visible on mobile, hover-only on md+ */}
         <button
           onClick={handleWish}
           className={cn(
             "absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full transition-all duration-300",
             wished
               ? "bg-brand-gold text-brand-black opacity-100"
-              : "bg-black/30 text-brand-white/70 backdrop-blur-sm opacity-0 group-hover:opacity-100"
+              : "bg-black/30 text-brand-white/70 backdrop-blur-sm opacity-100 md:opacity-0 md:group-hover:opacity-100"
           )}
           aria-label="Add to wishlist"
         >
           <Heart className={cn("w-3.5 h-3.5", wished && "fill-current")} />
         </button>
 
-        {/* Quick Add */}
+        {/* Quick Add — static bar on mobile, animated hover on md+ */}
+        <button
+          onClick={handleAddToCart}
+          className={cn(
+            "md:hidden absolute bottom-0 left-0 right-0 z-10 py-3 text-[11px] font-sans font-medium tracking-[0.2em] uppercase transition-all duration-300",
+            addedToCart
+              ? "bg-brand-gold text-brand-black"
+              : "bg-brand-black/85 text-brand-white backdrop-blur-sm"
+          )}
+        >
+          <span className="inline-flex items-center justify-center gap-2">
+            <ShoppingBag className="w-3 h-3" />
+            {addedToCart ? "Added" : "Quick add"}
+          </span>
+        </button>
+
         <AnimatePresence>
           {isHovered && (
             <motion.button
@@ -112,7 +127,7 @@ export default function ProductCard({ product, index = 0, showRating = false }: 
               transition={{ duration: 0.3, ease: EASE_LUXURY }}
               onClick={handleAddToCart}
               className={cn(
-                "absolute bottom-0 left-0 right-0 z-10 py-3.5 text-[11px] font-sans font-medium tracking-[0.2em] uppercase transition-all duration-300",
+                "hidden md:flex absolute bottom-0 left-0 right-0 z-10 py-3.5 items-center justify-center text-[11px] font-sans font-medium tracking-[0.2em] uppercase transition-all duration-300",
                 addedToCart
                   ? "bg-brand-gold text-brand-black"
                   : "bg-brand-black/90 text-brand-white backdrop-blur-sm hover:bg-brand-gold hover:text-brand-black"

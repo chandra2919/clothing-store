@@ -264,7 +264,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-8 top-1/4 glass px-4 py-3 rounded-sm pointer-events-none"
+              className="absolute right-2 sm:-right-8 top-1/4 glass px-4 py-3 rounded-sm pointer-events-none"
               style={{ boxShadow: "0 8px 24px rgba(0,0,0,0.5)" }}
             >
               <p className="text-[9px] font-sans tracking-widest uppercase text-brand-gold">New Drop</p>

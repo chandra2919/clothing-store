@@ -190,8 +190,8 @@ export default function LookbookClient() {
                       {ed.issue} — {ed.location}
                     </span>
                   </div>
-                  {/* Play button overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  {/* Play button overlay — always visible on mobile, hover-only on md+ */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500">
                     <div className="w-16 h-16 border border-brand-white/30 rounded-full flex items-center justify-center backdrop-blur-sm bg-black/20">
                       <Play className="w-5 h-5 text-brand-white ml-1" fill="currentColor" />
                     </div>
@@ -315,8 +315,8 @@ export default function LookbookClient() {
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 768px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-0 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-500 ease-out">
                     <p className="text-[11px] font-sans text-brand-white/80 tracking-wide">{item.caption}</p>
                   </div>
                 </div>

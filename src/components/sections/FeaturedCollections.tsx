@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -14,6 +14,11 @@ const COL_META = ["The Foundation", "The Statement", "The Season", "The Edit", "
 
 export default function FeaturedCollections() {
   const [hovered, setHovered] = useState<number | null>(null);
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    setIsTouch(window.matchMedia("(hover: none)").matches);
+  }, []);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
@@ -107,7 +112,7 @@ export default function FeaturedCollections() {
                     {col.itemCount} pieces
                   </span>
                   <motion.div
-                    animate={{ opacity: hovered === col.id ? 1 : 0, scale: hovered === col.id ? 1 : 0.8 }}
+                    animate={{ opacity: (isTouch || hovered === col.id) ? 1 : 0, scale: (isTouch || hovered === col.id) ? 1 : 0.8 }}
                     transition={{ duration: 0.3 }}
                     className="w-8 h-8 rounded-full border border-brand-white/30 flex items-center justify-center backdrop-blur-sm"
                   >
@@ -134,14 +139,14 @@ export default function FeaturedCollections() {
                     {col.name}
                   </motion.h3>
                   <motion.p
-                    animate={{ opacity: hovered === col.id ? 1 : 0, y: hovered === col.id ? 0 : 12 }}
+                    animate={{ opacity: (isTouch || hovered === col.id) ? 1 : 0, y: (isTouch || hovered === col.id) ? 0 : 12 }}
                     transition={{ duration: 0.4, ease: EASE_LUXURY }}
                     className="text-sm font-sans text-brand-white/70 leading-relaxed mb-4"
                   >
                     {col.description}
                   </motion.p>
                   <motion.div
-                    animate={{ opacity: hovered === col.id ? 1 : 0, y: hovered === col.id ? 0 : 10 }}
+                    animate={{ opacity: (isTouch || hovered === col.id) ? 1 : 0, y: (isTouch || hovered === col.id) ? 0 : 10 }}
                     transition={{ duration: 0.4, ease: EASE_LUXURY, delay: 0.06 }}
                   >
                     <span className="inline-flex items-center gap-2 text-[11px] font-sans tracking-[0.2em] uppercase text-brand-gold border-b border-brand-gold/40 pb-0.5">

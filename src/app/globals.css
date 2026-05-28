@@ -35,7 +35,11 @@ body {
   color: var(--brand-white);
   font-family: var(--font-inter);
   overflow-x: hidden;
-  cursor: none; /* replaced by CustomCursor */
+}
+
+/* Custom cursor — only on pointer-fine devices (mouse/trackpad), not touch */
+@media (pointer: fine) {
+  body { cursor: none; }
 }
 
 /* ─── Selection ──────────────────────────────────────────────────── */
