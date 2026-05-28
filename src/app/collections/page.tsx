@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Collections — Kalaashe",
     description: "Six distinct expressions. Every piece earns its place.",
-    images: [{ url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80" }],
+    images: [{ url: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=1200&q=80" }],
   },
 };
 

@@ -99,7 +99,7 @@ export default function Hero() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const bgY        = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
   const contentY   = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const bgOpacity  = useTransform(scrollYProgress, [0, 0.8], [0.18, 0.06]);
+  const bgOpacity  = useTransform(scrollYProgress, [0, 0.8], [0.55, 0.12]);
 
   return (
     <section ref={heroRef} className="relative min-h-screen flex flex-col overflow-hidden bg-brand-black">
@@ -118,7 +118,7 @@ export default function Hero() {
 
       {/* ── Gradient Glows ────────────────────────────────────── */}
       <div className="absolute inset-0 z-[1]">
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-black/95 via-brand-black/80 to-brand-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-black/88 via-brand-black/65 to-brand-black/50" />
         <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-brand-gold/[0.04] rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] bg-stone-700/10 rounded-full blur-[100px] pointer-events-none" />
         {/* Extra center glow */}

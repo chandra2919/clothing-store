@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
-import CustomCursor      from "@/components/ui/CustomCursor";
-import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
-import Header            from "@/components/layout/Header";
+import CustomCursor from "@/components/ui/CustomCursor";
+import Header       from "@/components/layout/Header";
 import Footer            from "@/components/layout/Footer";
 import { CartProvider }  from "@/context/CartContext";
 
@@ -60,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-brand-black text-brand-white antialiased">
         <CartProvider>
           <CustomCursor />
-          <ScrollProgressBar />
           <Header />
           <main className="page-main">{children}</main>
           <Footer />

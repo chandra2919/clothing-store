@@ -72,7 +72,7 @@ export default function CollectionsClient() {
         {/* Parallax background */}
         <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80"
+            src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=1600&q=80"
             alt="Collections backdrop"
             fill
             className="object-cover object-center"
@@ -427,7 +427,7 @@ export default function CollectionsClient() {
       ══════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden h-[55vh] min-h-[380px]">
         <Image
-          src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1600&q=80"
+          src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=1600&q=80"
           alt="SS25 Editorial"
           fill
           className="object-cover object-center"

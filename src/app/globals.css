@@ -75,16 +75,6 @@ body::before {
   animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* ─── Scroll Progress Bar ────────────────────────────────────────── */
-#scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--brand-gold), #D9BA7A);
-  z-index: 9999;
-  transform-origin: left;
-}
 
 /* ─── Typography Utilities ───────────────────────────────────────── */
 .text-gradient-gold {
