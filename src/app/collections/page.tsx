@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { collections, newArrivals } from "@/data";
-import Breadcrumb from "@/components/ui/Breadcrumb";
 import MarqueeStrip from "@/components/sections/MarqueeStrip";
 import Newsletter from "@/components/sections/Newsletter";
 import CollectionsClient from "./CollectionsClient";
 
 export const metadata: Metadata = {
-  title: "Collections",
-  description: "Explore Kalaashe curated collections — The Essentials, Outerwear Edit, SS25, and more.",
+  title: "Collections — Kalaashe",
+  description: "Explore Kalaashe curated collections — The Essentials, Outerwear Edit, SS25, The Dress Edit, After Dark, Archive.",
+  openGraph: {
+    title: "Collections — Kalaashe",
+    description: "Six distinct expressions. Every piece earns its place.",
+    images: [{ url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80" }],
+  },
 };
 
 export default function CollectionsPage() {

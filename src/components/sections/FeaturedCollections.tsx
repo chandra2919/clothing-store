@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { collections } from "@/data";
 import { staggerContainer, fadeInUp, VIEWPORT_ONCE, EASE_LUXURY } from "@/lib/animations";
 import { cn } from "@/lib/utils";
+import TiltCard from "@/components/ui/TiltCard";
 
 const COL_META = ["The Foundation", "The Statement", "The Season", "The Edit", "The Night", "The Vault"];
 
@@ -74,6 +75,7 @@ export default function FeaturedCollections() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, ease: EASE_LUXURY, delay: i * 0.1 }}
             >
+              <TiltCard intensity={6}>
               <Link
                 href={`/collections/${col.slug}`}
                 className="group relative overflow-hidden block"
@@ -148,6 +150,7 @@ export default function FeaturedCollections() {
                   </motion.div>
                 </div>
               </Link>
+              </TiltCard>
             </motion.div>
           ))}
         </motion.div>
